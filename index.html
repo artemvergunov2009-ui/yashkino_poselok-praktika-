@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коттеджный посёлок «Яшкино»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#">КП «Яшкино»</a>
+            </div>
+            <nav class="nav">
+                <ul class="menu">
+                    <li><a href="#plan">Участки</a></li>
+                    <li><a href="#about">О посёлке</a></li>
+                    <li><a href="#infra">Инфраструктура</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-info">
+                    <h1>Коттеджный посёлок «Яшкино»</h1>
+                    <p class="hero-desc">Земельные участки для загородного дома в городском округе Чехов рядом с лесом и рекой.</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-box">
+                            <strong>50 км</strong>
+                            <span>до МКАД</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>74</strong>
+                            <span>участка</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>Симферопольское</strong>
+                            <span>шоссе</span>
+                        </div>
+                    </div>
+
+                    <a href="#plan" class="btn-green">Посмотреть участки</a>
+                </div>
+
+                <div class="hero-image">
+                    <img src="images/yakshino.jpg" alt="Вид на посёлок Яшкино">
+                </div>
+            </div>
+        </section>
+
+        <section id="plan" class="plan-section">
+            <div class="container">
+                <h2>Схема посёлка</h2>
+                
+                <div class="plan-grid">
+                    <div class="plan-map">
+                        <img src="images/genplan.jpg" alt="План участков Яшкино">
+                    </div>
+
+                    <div class="plot-card">
+                        <span class="plot-label">Участок № 71</span>
+                        <div class="plot-status">Свободен</div>
+                        <div class="plot-price">1 250 000 ₽</div>
+                        <p>Площадь: 5 соток</p>
+                        <p>Цена за сотку: 250 000 ₽</p>
+                        <a href="#objects" class="btn-gold">Другие участки</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <h2>О посёлке</h2>
+                    <p>Посёлок «Яшкино» расположен в экологически чистом Чеховском районе Московской области. Это спокойное место в окружении природы, которое подойдёт как для дачного отдыха, так и для постоянного проживания.</p>
+                    
+                    <details class="accordion" open>
+                        <summary>Расположение и дорога</summary>
+                        <p>Всего 50 минут от МКАД по Симферопольскому шоссе. Недалеко есть автобусная остановка до ж/д станции Чехов.</p>
+                    </details>
+
+                    <details class="accordion">
+                        <summary>Коммуникации</summary>
+                        <p>К участкам подведено электричество 15 кВт, проложены внутрипоселковые дороги.</p>
+                    </details>
+                </div>
+
+                <div id="infra" class="infra-block">
+                    <h3>Инфраструктура</h3>
+                    <div class="infra-grid">
+                        <div class="infra-item">Электричество 15 кВт</div>
+                        <div class="infra-item">Подъездные дороги</div>
+                        <div class="infra-item">Лес рядом</div>
+                        <div class="infra-item">Река Челвенка</div>
+                        <div class="infra-item">Магазины поблизости</div>
+                        <div class="infra-item">Транспортная доступность</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="objects" class="objects-section">
+            <div class="container">
+                <h2>Свободные участки</h2>
+                <div class="objects-grid">
+                    
+                    <div class="object-card">
+                        <img src="images/plot1.jpg" alt="Участок 71">
+                        <h3>Участок № 71</h3>
+                        <p>Площадь: 5 сот.</p>
+                        <div class="object-price">1 250 000 ₽</div>
+                    </div>
+
+                    <div class="object-card">
+                        <img src="images/plot2.jpg" alt="Участок 45">
+                        <h3>Участок № 45</h3>
+                        <p>Площадь: 7 сот.</p>
+                        <div class="object-price">1 750 000 ₽</div>
+                    </div>
+
+                    <div class="object-card">
+                        <img src="images/plot3.jpg" alt="Участок 12">
+                        <h3>Участок № 12</h3>
+                        <p>Площадь: 8.6 сот.</p>
+                        <div class="object-price">2 147 500 ₽</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
