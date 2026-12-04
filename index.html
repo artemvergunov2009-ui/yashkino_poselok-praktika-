@@ -11,13 +11,13 @@
     <header class="header">
         <div class="container header-inner">
             <div class="logo">
-                <a href="#">КП «Яшкино»</a>
+                <a href="#">КП «ЯШКИНО»</a>
             </div>
             <nav class="nav">
                 <ul class="menu">
-                    <li><a href="#plan">Участки</a></li>
+                    <li><a href="#plan">Схема посёлка</a></li>
                     <li><a href="#about">О посёлке</a></li>
-                    <li><a href="#infra">Инфраструктура</a></li>
+                    <li><a href="#objects">Участки</a></li>
                 </ul>
             </nav>
         </div>
@@ -27,8 +27,9 @@
         <section class="hero">
             <div class="container hero-grid">
                 <div class="hero-info">
+                    <span class="badge">Городской округ Чехов</span>
                     <h1>Коттеджный посёлок «Яшкино»</h1>
-                    <p class="hero-desc">Земельные участки для загородного дома в городском округе Чехов рядом с лесом и рекой.</p>
+                    <p class="hero-desc">Земельные участки для загородного дома рядом с лесом и рекой Челвенкой со всеми базовыми коммуникациями.</p>
                     
                     <div class="hero-stats">
                         <div class="stat-box">
@@ -45,31 +46,54 @@
                         </div>
                     </div>
 
-                    <a href="#plan" class="btn-green">Посмотреть участки</a>
+                    <a href="#plan" class="btn-green">Выбрать участок на схеме</a>
                 </div>
 
                 <div class="hero-image">
-                    <img src="images/yakshino.jpg" alt="Вид на посёлок Яшкино">
+                    <img id="main-photo" src="images/yakshino.jpg" alt="Вид на посёлок Яшкино">
+                    <div class="thumbs">
+                        <img class="thumb active" src="images/yakshino.jpg" alt="Фото 1" onclick="changePhoto(this, 'images/yakshino.jpg')">
+                        <img class="thumb" src="images/plot1.jpg" alt="Фото 2" onclick="changePhoto(this, 'images/plot1.jpg')">
+                        <img class="thumb" src="images/plot2.jpg" alt="Фото 3" onclick="changePhoto(this, 'images/plot2.jpg')">
+                        <img class="thumb" src="images/plot3.jpg" alt="Фото 4" onclick="changePhoto(this, 'images/plot3.jpg')">
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="plan" class="plan-section">
             <div class="container">
-                <h2>Схема посёлка</h2>
+                <h2>Интерактивная схема посёлка</h2>
+                <p class="section-hint">Нажмите на любую зелёную метку на карте, чтобы посмотреть стоимость и параметры участка</p>
                 
                 <div class="plan-grid">
                     <div class="plan-map">
                         <img src="images/genplan.jpg" alt="План участков Яшкино">
-                    </div>
+                        
+                        <button class="map-pin active" style="top: 35%; left: 30%;" onclick="selectPlot(this, '71', '1 250 000 ₽', '5 соток', '250 000 ₽', '50:31:0020501:10147')">71</button>
+                        <button class="map-pin" style="top: 52%; left: 48%;" onclick="selectPlot(this, '45', '1 750 000 ₽', '7 соток', '250 000 ₽', '50:31:0020501:10122')">45</button>
+                        <button class="map-pin" style="top: 40%; left: 68%;" onclick="selectPlot(this, '12', '2 147 500 ₽', '8.6 соток', '249 700 ₽', '50:31:0020501:10098')">12</button>
+                        <button class="map-pin" style="top: 66%; left: 38%;" onclick="selectPlot(this, '34', '1 500 000 ₽', '6 соток', '250 000 ₽', '50:31:0020501:10115')">34</button>
+                    </div> <!--это пока временно, позже я сделаю по красивее и больше участков, там если что на фоне пример как будут выглядеть кнопки-->
 
                     <div class="plot-card">
-                        <span class="plot-label">Участок № 71</span>
-                        <div class="plot-status">Свободен</div>
-                        <div class="plot-price">1 250 000 ₽</div>
-                        <p>Площадь: 5 соток</p>
-                        <p>Цена за сотку: 250 000 ₽</p>
-                        <a href="#objects" class="btn-gold">Другие участки</a>
+                        <span id="card-number" class="plot-label">Участок № 71</span>
+                        <div class="plot-status">● Свободен</div>
+                        <div id="card-price" class="plot-price">1 250 000 ₽</div>
+                        <div id="card-per-sotka" class="plot-sub">250 000 ₽ за сотку</div>
+                        
+                        <div class="plot-specs">
+                            <div class="spec-row">
+                                <span>Площадь</span>
+                                <strong id="card-area">5 соток</strong>
+                            </div>
+                            <div class="spec-row">
+                                <span>Кадастровый номер</span>
+                                <strong id="card-cad">50:31:0020501:10147</strong>
+                            </div>
+                        </div>
+
+                        <button class="btn-gold" onclick="openModal()">Забронировать участок</button>
                     </div>
                 </div>
             </div>
@@ -88,19 +112,19 @@
 
                     <details class="accordion">
                         <summary>Коммуникации</summary>
-                        <p>К участкам подведено электричество 15 кВт, проложены внутрипоселковые дороги.</p>
+                        <p>К участкам подведено электричество 15 кВт, проложены внутрипоселковые дороги с твёрдым покрытием.</p>
                     </details>
                 </div>
 
                 <div id="infra" class="infra-block">
                     <h3>Инфраструктура</h3>
                     <div class="infra-grid">
-                        <div class="infra-item">Электричество 15 кВт</div>
-                        <div class="infra-item">Подъездные дороги</div>
-                        <div class="infra-item">Лес рядом</div>
-                        <div class="infra-item">Река Челвенка</div>
-                        <div class="infra-item">Магазины поблизости</div>
-                        <div class="infra-item">Транспортная доступность</div>
+                        <div class="infra-item">⚡ Электричество 15 кВт</div>
+                        <div class="infra-item">🛣️ Подъездные дороги</div>
+                        <div class="infra-item">🌲 Лес по границе</div>
+                        <div class="infra-item">🌊 Река Челвенка</div>
+                        <div class="infra-item">🏪 Магазины рядом</div>
+                        <div class="infra-item">🚆 Автобус до ж/д станции</div>
                     </div>
                 </div>
             </div>
@@ -108,34 +132,61 @@
 
         <section id="objects" class="objects-section">
             <div class="container">
-                <h2>Свободные участки</h2>
+                <div class="objects-header">
+                    <h2>Свободные участки</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterPlots('all', this)">Все участки</button>
+                        <button class="filter-btn" onclick="filterPlots('small', this)">До 6 соток</button>
+                        <button class="filter-btn" onclick="filterPlots('large', this)">От 7 соток</button>
+                    </div>
+                </div>
+
                 <div class="objects-grid">
-                    
-                    <div class="object-card">
+                    <div class="object-card" data-size="small" onclick="selectFromCard('71', '1 250 000 ₽', '5 соток', '250 000 ₽', '50:31:0020501:10147')">
                         <img src="images/plot1.jpg" alt="Участок 71">
                         <h3>Участок № 71</h3>
-                        <p>Площадь: 5 сот.</p>
+                        <p>Площадь: 5 сот. • Рядом с лесом</p>
                         <div class="object-price">1 250 000 ₽</div>
                     </div>
 
-                    <div class="object-card">
-                        <img src="images/plot2.jpg" alt="Участок 45">
+                    <div class="object-card" data-size="small" onclick="selectFromCard('34', '1 500 000 ₽', '6 соток', '250 000 ₽', '50:31:0020501:10115')">
+                        <img src="images/plot2.jpg" alt="Участок 34">
+                        <h3>Участок № 34</h3>
+                        <p>Площадь: 6 сот. • Ровный рельеф</p>
+                        <div class="object-price">1 500 000 ₽</div>
+                    </div>
+
+                    <div class="object-card" data-size="large" onclick="selectFromCard('45', '1 750 000 ₽', '7 соток', '250 000 ₽', '50:31:0020501:10122')">
+                        <img src="images/plot3.jpg" alt="Участок 45">
                         <h3>Участок № 45</h3>
-                        <p>Площадь: 7 сот.</p>
+                        <p>Площадь: 7 сот. • Центральная улица</p>
                         <div class="object-price">1 750 000 ₽</div>
                     </div>
 
-                    <div class="object-card">
-                        <img src="images/plot3.jpg" alt="Участок 12">
+                    <div class="object-card" data-size="large" onclick="selectFromCard('12', '2 147 500 ₽', '8.6 соток', '249 700 ₽', '50:31:0020501:10098')">
+                        <img src="images/yakshino.jpg" alt="Участок 12">
                         <h3>Участок № 12</h3>
-                        <p>Площадь: 8.6 сот.</p>
+                        <p>Площадь: 8.6 сот. • Видовой у реки</p>
                         <div class="object-price">2 147 500 ₽</div>
                     </div>
-
                 </div>
             </div>
         </section>
     </main>
 
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Бронирование: Участок № 71</h3>
+            <p>Оставьте имя и телефон, чтобы закрепить участок за собой на 3 дня.</p>
+            <form onsubmit="submitBooking(event)">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                <button type="submit" class="btn-green full-width">Подтвердить бронь</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
