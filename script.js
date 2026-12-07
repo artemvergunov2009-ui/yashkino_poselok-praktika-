@@ -53,8 +53,30 @@ function closeModal() {
     document.getElementById('booking-modal').style.display = 'none';
 }
 
-function submitBooking(event) {
+async function submitBooking(event) {
     event.preventDefault();
-    alert('Заявка на ' + currentPlot + ' успешно отправлена!');
-    closeModal();
+
+    let clientName = document.getElementById('client-name').value;
+    let clientPhone = document.getElementById('client-phone').value;
+
+    let response = await fetch('/api/book', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            plot: currentPlot,
+            name: clientName,
+            phone: clientPhone
+        })
+    });
+
+    if (response.ok) {
+        alert('Заявка на ' + currentPlot + ' отправлена и сохранена на сервере!');
+        document.getElementById('client-name').value = '';
+        document.getElementById('client-phone').value = '';
+        closeModal();
+    } else {
+        alert('Ошибка при отправке заявки');
+    }
 }
