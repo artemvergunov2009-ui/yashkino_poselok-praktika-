@@ -37,35 +37,84 @@ h2 {
     display: inline-block;
     background-color: #1b3b2b;
     color: #ffffff;
-    padding: 13px 26px;
+    padding: 13px 24px;
     text-decoration: none;
     border-radius: 6px;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: bold;
     border: none;
     cursor: pointer;
     transition: 0.2s;
+    text-align: center;
 }
 
-.btn-green:hover {
+.btn-green:hover:not(:disabled) {
     background-color: #12281d;
+}
+
+.btn-green:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
 }
 
 .btn-gold {
     display: inline-block;
     background-color: #d4b483;
     color: #1b3b2b;
-    padding: 13px 24px;
+    padding: 13px 20px;
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 15px;
     border: none;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+}
+
+.btn-gold:hover:not(:disabled) {
+    background-color: #c2a06b;
+}
+
+.btn-gold:disabled {
+    background-color: #4a5952;
+    color: #9ba8a2;
+    cursor: not-allowed;
+}
+
+.btn-outline-light {
+    display: inline-block;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    border: 1px solid #4a6b5b;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+}
+
+.btn-outline-light:hover {
+    background-color: #1f3d2f;
+    border-color: #7ed957;
+}
+
+.btn-outline-dark {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #1b3b2b;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1px solid #1b3b2b;
     cursor: pointer;
     transition: 0.2s;
 }
 
-.btn-gold:hover {
-    background-color: #c2a06b;
+.btn-outline-dark:hover {
+    background-color: #f0f4f2;
 }
 
 .full-width {
@@ -78,7 +127,7 @@ h2 {
     padding: 18px 0;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 200;
 }
 
 .header-inner {
@@ -218,50 +267,60 @@ h2 {
 .plan-map {
     flex: 2;
     position: relative;
-    background-color: #e9ece9;
+    background-color: #1e2923;
     border-radius: 10px;
     overflow: hidden;
-    min-height: 380px;
+    border: 1px solid #d5dcd7;
+    align-self: flex-start;
 }
 
 .plan-map img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
+    user-select: none;
 }
 
 .map-pin {
     position: absolute;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: #2e7d32;
+    transform: translate(-50%, -50%);
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background-color: rgba(132, 204, 22, 0.72);
     color: #ffffff;
-    border: 2px solid #ffffff;
+    border: 2px solid #a3e635;
     font-weight: bold;
-    font-size: 13px;
+    font-size: 12px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    transition: 0.2s;
+    transition: transform 0.15s, background-color 0.15s;
+    z-index: 5;
+}
+
+.map-pin.booked {
+    background-color: rgba(217, 119, 6, 0.85);
+    border-color: #fbbf24;
 }
 
 .map-pin:hover,
 .map-pin.active {
-    background-color: #d4b483;
-    color: #1b3b2b;
-    transform: scale(1.15);
+    background-color: rgba(22, 101, 52, 0.95);
+    border-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.12);
+    z-index: 10;
 }
 
 .plot-card {
     flex: 1;
     background-color: #12241c;
     color: #ffffff;
-    padding: 30px;
+    padding: 28px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
 }
 
 .plot-label {
@@ -278,26 +337,31 @@ h2 {
     padding: 4px 10px;
     border-radius: 4px;
     font-size: 13px;
-    margin: 10px 0 20px 0;
+    margin: 10px 0 18px 0;
     width: fit-content;
 }
 
+.plot-status.booked {
+    background-color: #452710;
+    color: #fbbf24;
+}
+
 .plot-price {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .plot-sub {
     color: #a3b8ae;
     font-size: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .plot-specs {
     border-top: 1px solid #264235;
     border-bottom: 1px solid #264235;
-    padding: 15px 0;
+    padding: 14px 0;
     margin-bottom: 20px;
 }
 
@@ -306,6 +370,7 @@ h2 {
     justify-content: space-between;
     margin-bottom: 8px;
     font-size: 14px;
+    gap: 10px;
 }
 
 .spec-row:last-child {
@@ -314,6 +379,16 @@ h2 {
 
 .spec-row span {
     color: #a3b8ae;
+}
+
+.spec-row strong {
+    text-align: right;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .about-section {
@@ -384,7 +459,7 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
     flex-wrap: wrap;
     gap: 15px;
 }
@@ -393,9 +468,29 @@ h2 {
     margin-bottom: 0;
 }
 
+.controls-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-input,
+.sort-select {
+    padding: 9px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.search-input {
+    min-width: 240px;
+}
+
 .filters {
     display: flex;
     gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .filter-btn {
@@ -429,11 +524,32 @@ h2 {
     background-color: #ffffff;
     cursor: pointer;
     transition: 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .object-card:hover {
     border-color: #1b3b2b;
     transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card-badge {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-badge.booked {
+    background-color: #d97706;
 }
 
 .object-card img {
@@ -456,10 +572,25 @@ h2 {
     font-size: 14px;
 }
 
+.object-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #f0eee9;
+}
+
 .object-price {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: bold;
     color: #1b3b2b;
+}
+
+.card-more-link {
+    font-size: 13px;
+    color: #1b3b2b;
+    font-weight: bold;
 }
 
 .modal {
@@ -469,56 +600,213 @@ h2 {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.65);
     justify-content: center;
     align-items: center;
-    z-index: 200;
+    z-index: 1000;
+    padding: 15px;
 }
 
 .modal-content {
     background-color: #ffffff;
     padding: 30px;
     border-radius: 10px;
-    max-width: 400px;
-    width: 90%;
+    max-width: 420px;
+    width: 100%;
     position: relative;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-details {
+    max-width: 780px;
+    padding: 28px;
+}
+
+.details-grid {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.details-media {
+    flex: 1;
+    position: relative;
+}
+
+.details-media img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.detail-status-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.detail-status-badge.booked {
+    background-color: #d97706;
+}
+
+.details-info {
+    flex: 1.1;
+}
+
+.details-info h3 {
+    font-size: 24px;
+    color: #1b3b2b;
+    margin-bottom: 6px;
+}
+
+.detail-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1b3b2b;
+    margin-bottom: 12px;
+}
+
+.detail-desc {
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 16px;
+}
+
+.detail-specs-list {
+    background-color: #f8f7f4;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.detail-spec {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e6e3dc;
+}
+
+.detail-spec:last-child {
+    border-bottom: none;
+}
+
+.detail-spec span {
+    color: #666666;
+}
+
+.detail-spec strong {
+    color: #222222;
+    text-align: right;
+}
+
+.details-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.details-buttons button {
+    flex: 1;
 }
 
 .close-modal {
     position: absolute;
-    top: 12px;
-    right: 18px;
-    font-size: 26px;
+    top: 10px;
+    right: 16px;
+    font-size: 28px;
     cursor: pointer;
     color: #666666;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #111111;
 }
 
 .modal-content h3 {
     color: #1b3b2b;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
-.modal-content p {
+.modal-content > p {
     font-size: 14px;
     color: #555555;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 14px;
 }
 
 .modal-content input {
     width: 100%;
     padding: 12px;
-    margin-bottom: 12px;
     border: 1px solid #cccccc;
     border-radius: 6px;
     font-size: 15px;
+    transition: 0.2s;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #1b3b2b;
+}
+
+.modal-content input.input-error {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.error-text {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+@media (max-width: 992px) {
+    .object-card {
+        width: calc(50% - 10px);
+    }
 }
 
 @media (max-width: 768px) {
     .header-inner,
     .hero-grid,
     .plan-grid,
-    .about-grid {
+    .about-grid,
+    .details-grid {
         flex-direction: column;
+    }
+
+    .plan-map {
+        width: 100%;
+    }
+
+    .menu {
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .hero-info h1 {
+        font-size: 28px;
+    }
+
+    .map-pin {
+        min-width: 28px;
+        height: 28px;
+        font-size: 11px;
     }
 
     .object-card {
@@ -527,5 +815,18 @@ h2 {
 
     .infra-item {
         width: 100%;
+    }
+
+    .search-input,
+    .sort-select {
+        width: 100%;
+    }
+
+    .details-media img {
+        height: 210px;
+    }
+
+    .details-buttons {
+        flex-direction: column;
     }
 }
