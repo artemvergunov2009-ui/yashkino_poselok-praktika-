@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Коттеджный посёлок «Яшкино»</title>
+    <title>Якшино — участки в коттеджном посёлке, г.о. Чехов</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,11 +11,11 @@
     <header class="header">
         <div class="container header-inner">
             <div class="logo">
-                <a href="#">КП «ЯШКИНО»</a>
+                <a href="#">ЯКШИНО</a>
             </div>
             <nav class="nav">
                 <ul class="menu">
-                    <li><a href="#plan">Схема посёлка</a></li>
+                    <li><a href="#plan">Схема участков</a></li>
                     <li><a href="#about">О посёлке</a></li>
                     <li><a href="#objects">Участки</a></li>
                 </ul>
@@ -27,22 +27,22 @@
         <section class="hero">
             <div class="container hero-grid">
                 <div class="hero-info">
-                    <span class="badge">Городской округ Чехов</span>
-                    <h1>Коттеджный посёлок «Яшкино»</h1>
-                    <p class="hero-desc">Земельные участки для загородного дома рядом с лесом и рекой Челвенкой со всеми базовыми коммуникациями.</p>
+                    <span class="badge">Коттеджный посёлок · г.о. Чехов</span>
+                    <h1>Якшино — участки для дома у реки</h1>
+                    <p class="hero-desc">Живописный посёлок в 50 км от МКАД по Симферопольскому шоссе. Выберите участок на схеме, посмотрите цену и характеристики и забронируйте онлайн.</p>
                     
                     <div class="hero-stats">
+                        <div class="stat-box">
+                            <strong>74</strong>
+                            <span>участка в посёлке</span>
+                        </div>
                         <div class="stat-box">
                             <strong>50 км</strong>
                             <span>до МКАД</span>
                         </div>
                         <div class="stat-box">
-                            <strong>74</strong>
-                            <span>участка</span>
-                        </div>
-                        <div class="stat-box">
-                            <strong>Симферопольское</strong>
-                            <span>шоссе</span>
+                            <strong>Онлайн</strong>
+                            <span>бронирование участка</span>
                         </div>
                     </div>
 
@@ -50,7 +50,7 @@
                 </div>
 
                 <div class="hero-image">
-                    <img id="main-photo" src="images/yakshino.jpg" alt="Вид на посёлок Яшкино">
+                    <img id="main-photo" src="images/yakshino.jpg" alt="Посёлок Якшино">
                     <div class="thumbs">
                         <img class="thumb active" src="images/yakshino.jpg" alt="Фото 1" onclick="changePhoto(this, 'images/yakshino.jpg')">
                         <img class="thumb" src="images/plot1.jpg" alt="Фото 2" onclick="changePhoto(this, 'images/plot1.jpg')">
@@ -63,22 +63,18 @@
 
         <section id="plan" class="plan-section">
             <div class="container">
-                <h2>Интерактивная схема посёлка</h2>
-                <p class="section-hint">Нажмите на любую зелёную метку на карте, чтобы посмотреть стоимость и параметры участка</p>
+                <h2>Схема посёлка</h2>
+                <p class="section-hint">Нажмите на номер участка на схеме, чтобы посмотреть цену и характеристики или забронировать его</p>
                 
                 <div class="plan-grid">
-                    <div class="plan-map">
-                        <img src="images/genplan.jpg" alt="План участков Яшкино">
-                        
-                        <button class="map-pin active" style="top: 35%; left: 30%;" onclick="selectPlot(this, '71', '1 250 000 ₽', '5 соток', '250 000 ₽', '50:31:0020501:10147')">71</button>
-                        <button class="map-pin" style="top: 52%; left: 48%;" onclick="selectPlot(this, '45', '1 750 000 ₽', '7 соток', '250 000 ₽', '50:31:0020501:10122')">45</button>
-                        <button class="map-pin" style="top: 40%; left: 68%;" onclick="selectPlot(this, '12', '2 147 500 ₽', '8.6 соток', '249 700 ₽', '50:31:0020501:10098')">12</button>
-                        <button class="map-pin" style="top: 66%; left: 38%;" onclick="selectPlot(this, '34', '1 500 000 ₽', '6 соток', '250 000 ₽', '50:31:0020501:10115')">34</button>
-                    </div> <!--это пока временно, позже я сделаю по красивее и больше участков, там если что на фоне пример как будут выглядеть кнопки-->
+                    <div class="plan-map" id="plan-map">
+                        <img src="images/genplan.jpg" alt="Генплан посёлка Якшино" id="genplan-img">
+                        <div id="pins-container"></div>
+                    </div>
 
                     <div class="plot-card">
                         <span id="card-number" class="plot-label">Участок № 71</span>
-                        <div class="plot-status">● Свободен</div>
+                        <div id="card-status" class="plot-status">● Свободен</div>
                         <div id="card-price" class="plot-price">1 250 000 ₽</div>
                         <div id="card-per-sotka" class="plot-sub">250 000 ₽ за сотку</div>
                         
@@ -91,9 +87,16 @@
                                 <span>Кадастровый номер</span>
                                 <strong id="card-cad">50:31:0020501:10147</strong>
                             </div>
+                            <div class="spec-row">
+                                <span>Особенность</span>
+                                <strong id="card-desc">Рядом с лесом</strong>
+                            </div>
                         </div>
 
-                        <button class="btn-gold" onclick="openModal()">Забронировать участок</button>
+                        <div class="card-actions">
+                            <button class="btn-outline-light" onclick="openDetailsModal(selectedObjectId)">Подробнее об участке</button>
+                            <button id="book-btn" class="btn-gold" onclick="openBookingModal()">Забронировать</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -103,28 +106,28 @@
             <div class="container about-grid">
                 <div class="about-text">
                     <h2>О посёлке</h2>
-                    <p>Посёлок «Яшкино» расположен в экологически чистом Чеховском районе Московской области. Это спокойное место в окружении природы, которое подойдёт как для дачного отдыха, так и для постоянного проживания.</p>
+                    <p>Якшино — живописный, активно развивающийся посёлок в городском округе Чехов. Подходит и для постоянного проживания, и для дачи на выходные.</p>
                     
                     <details class="accordion" open>
-                        <summary>Расположение и дорога</summary>
-                        <p>Всего 50 минут от МКАД по Симферопольскому шоссе. Недалеко есть автобусная остановка до ж/д станции Чехов.</p>
+                        <summary>Расположение и транспорт</summary>
+                        <p>50 км от МКАД по Симферопольскому шоссе, около 50 минут в пути. До центра Чехова 7 км. Автобусная остановка в деревне, до железнодорожной станции около 10 минут.</p>
                     </details>
 
                     <details class="accordion">
                         <summary>Коммуникации</summary>
-                        <p>К участкам подведено электричество 15 кВт, проложены внутрипоселковые дороги с твёрдым покрытием.</p>
+                        <p>Электричество 15 кВт на участок, асфальтовая крошка на внутренних дорогах. Газ по государственной программе, водоснабжение и канализация — автономные.</p>
                     </details>
                 </div>
 
                 <div id="infra" class="infra-block">
-                    <h3>Инфраструктура</h3>
+                    <h3>Преимущества посёлка</h3>
                     <div class="infra-grid">
                         <div class="infra-item">⚡ Электричество 15 кВт</div>
-                        <div class="infra-item">🛣️ Подъездные дороги</div>
-                        <div class="infra-item">🌲 Лес по границе</div>
-                        <div class="infra-item">🌊 Река Челвенка</div>
-                        <div class="infra-item">🏪 Магазины рядом</div>
-                        <div class="infra-item">🚆 Автобус до ж/д станции</div>
+                        <div class="infra-item">🛣️ Дороги внутри посёлка</div>
+                        <div class="infra-item">🌲 Лес рядом</div>
+                        <div class="infra-item">🌊 Река Чалвенка в 300 м</div>
+                        <div class="infra-item">🏪 Магазины и школы в Чехове</div>
+                        <div class="infra-item">🚆 Автобус и ж/д станция рядом</div>
                     </div>
                 </div>
             </div>
@@ -133,55 +136,88 @@
         <section id="objects" class="objects-section">
             <div class="container">
                 <div class="objects-header">
-                    <h2>Свободные участки</h2>
-                    <div class="filters">
-                        <button class="filter-btn active" onclick="filterPlots('all', this)">Все участки</button>
-                        <button class="filter-btn" onclick="filterPlots('small', this)">До 6 соток</button>
-                        <button class="filter-btn" onclick="filterPlots('large', this)">От 7 соток</button>
+                    <h2>Участки в посёлке</h2>
+                    <div class="controls-bar">
+                        <input type="text" id="search-input" class="search-input" placeholder="Поиск по номеру участка..." oninput="applyFilters()">
+                        <select id="sort-select" class="sort-select" onchange="applyFilters()">
+                            <option value="default">По умолчанию</option>
+                            <option value="price-asc">Сначала дешевле</option>
+                            <option value="price-desc">Сначала дороже</option>
+                            <option value="area-desc">По площади (больше)</option>
+                        </select>
                     </div>
                 </div>
 
-                <div class="objects-grid">
-                    <div class="object-card" data-size="small" onclick="selectFromCard('71', '1 250 000 ₽', '5 соток', '250 000 ₽', '50:31:0020501:10147')">
-                        <img src="images/plot1.jpg" alt="Участок 71">
-                        <h3>Участок № 71</h3>
-                        <p>Площадь: 5 сот. • Рядом с лесом</p>
-                        <div class="object-price">1 250 000 ₽</div>
-                    </div>
-
-                    <div class="object-card" data-size="small" onclick="selectFromCard('34', '1 500 000 ₽', '6 соток', '250 000 ₽', '50:31:0020501:10115')">
-                        <img src="images/plot2.jpg" alt="Участок 34">
-                        <h3>Участок № 34</h3>
-                        <p>Площадь: 6 сот. • Ровный рельеф</p>
-                        <div class="object-price">1 500 000 ₽</div>
-                    </div>
-
-                    <div class="object-card" data-size="large" onclick="selectFromCard('45', '1 750 000 ₽', '7 соток', '250 000 ₽', '50:31:0020501:10122')">
-                        <img src="images/plot3.jpg" alt="Участок 45">
-                        <h3>Участок № 45</h3>
-                        <p>Площадь: 7 сот. • Центральная улица</p>
-                        <div class="object-price">1 750 000 ₽</div>
-                    </div>
-
-                    <div class="object-card" data-size="large" onclick="selectFromCard('12', '2 147 500 ₽', '8.6 соток', '249 700 ₽', '50:31:0020501:10098')">
-                        <img src="images/yakshino.jpg" alt="Участок 12">
-                        <h3>Участок № 12</h3>
-                        <p>Площадь: 8.6 сот. • Видовой у реки</p>
-                        <div class="object-price">2 147 500 ₽</div>
-                    </div>
+                <div class="filters">
+                    <button class="filter-btn active" onclick="setCategory('all', this)">Все</button>
+                    <button class="filter-btn" onclick="setCategory('small', this)">До 6 соток</button>
+                    <button class="filter-btn" onclick="setCategory('large', this)">От 7 соток</button>
                 </div>
+
+                <div class="objects-grid" id="objects-grid"></div>
             </div>
         </section>
     </main>
 
-    <div id="booking-modal" class="modal">
+    <div id="details-modal" class="modal" onclick="handleBackdropClick(event, 'details-modal')">
+        <div class="modal-content modal-details">
+            <span class="close-modal" onclick="closeDetailsModal()">&times;</span>
+            <div class="details-grid">
+                <div class="details-media">
+                    <img id="detail-img" src="images/plot1.jpg" alt="Фото участка">
+                    <span id="detail-badge" class="detail-status-badge">Свободен</span>
+                </div>
+                <div class="details-info">
+                    <h3 id="detail-title">Участок № 71</h3>
+                    <div id="detail-price" class="detail-price">1 250 000 ₽</div>
+                    <p id="detail-full-desc" class="detail-desc"></p>
+
+                    <div class="detail-specs-list">
+                        <div class="detail-spec">
+                            <span>Площадь:</span>
+                            <strong id="detail-area">5 соток</strong>
+                        </div>
+                        <div class="detail-spec">
+                            <span>Цена за сотку:</span>
+                            <strong id="detail-sotka">250 000 ₽</strong>
+                        </div>
+                        <div class="detail-spec">
+                            <span>Кадастровый номер:</span>
+                            <strong id="detail-cad">50:31:0020501:10147</strong>
+                        </div>
+                        <div class="detail-spec">
+                            <span>Коммуникации:</span>
+                            <strong id="detail-comm">Электричество 15 кВт</strong>
+                        </div>
+                        <div class="detail-spec">
+                            <span>Рельеф:</span>
+                            <strong id="detail-relief">Ровный</strong>
+                        </div>
+                    </div>
+
+                    <div class="details-buttons">
+                        <button class="btn-outline-dark" onclick="showOnPlanFromDetails()">Показать на схеме</button>
+                        <button id="detail-book-btn" class="btn-green" onclick="proceedToBookingFromDetails()">Оформить бронь</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking-modal" class="modal" onclick="handleBackdropClick(event, 'booking-modal')">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <span class="close-modal" onclick="closeBookingModal()">&times;</span>
             <h3 id="modal-title">Бронирование: Участок № 71</h3>
-            <p>Оставьте имя и телефон, чтобы закрепить участок за собой на 3 дня.</p>
-            <form onsubmit="submitBooking(event)">
-                <input type="text" id="client-name" placeholder="Ваше имя" required>
-                <input type="tel" id="client-phone" placeholder="+7 (___) ___-__-__" required>
+            <p>Оставьте имя и контактный телефон для оформления заявки.</p>
+            <form id="booking-form" novalidate onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <input type="text" id="client-name" placeholder="Ваше имя">
+                    <span class="error-text" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="client-phone" placeholder="+7 (___) ___-__-__" maxlength="18">
+                    <span class="error-text" id="phone-error"></span>
+                </div>
                 <button type="submit" class="btn-green full-width">Подтвердить бронь</button>
             </form>
         </div>
